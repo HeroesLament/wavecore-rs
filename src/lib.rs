@@ -18,25 +18,24 @@
 //!     ↑
 //! Elixir / Mob / Desktop applications
 //! ```
-//!
-//! ## Status
-//!
-//! Early extraction from the MinuteModem umbrella's `phy_modem`,
-//! `dsp_utils`, and `ui_dsp` Rust crates. Content is in flight; the
-//! public API will firm up as modules land.
 
 #![cfg_attr(not(feature = "std"), no_std)]
 
 #[cfg(feature = "alloc")]
 extern crate alloc;
 
-// Modules will land in subsequent commits as code is migrated in:
-//   pub mod constellations;
-//   pub mod pulse_shapes;
-//   pub mod carriers;
-//   pub mod timing;
-//   pub mod traits;
-//   pub mod fft;
-//   pub mod analytic;
-//   pub mod meters;
-//   pub mod equalizer;
+pub mod complex;
+pub mod traits;
+pub mod constellations;
+pub mod pulse_shapes;
+pub mod carriers;
+pub mod timing;
+pub mod utils;
+
+// Re-exports for ergonomic downstream use.
+pub use complex::Complex;
+pub use traits::{Constellation, PulseShape, Carrier, SymbolTiming};
+pub use constellations::{Bpsk, Qpsk, Psk8, Qam16, Qam32, Qam64};
+pub use pulse_shapes::RootRaisedCosine;
+pub use carriers::Nco;
+pub use timing::FixedTiming;
