@@ -1,0 +1,42 @@
+[package]
+name        = "wavecore-rs"
+version     = "0.1.0"
+edition     = "2021"
+authors     = ["HeroesLament"]
+description = "Reusable DSP primitives for HF modem work — constellations, pulse shapes, carriers, timing, FFT, Hilbert, meters, DFE."
+license     = "MIT OR Apache-2.0"
+repository  = "https://github.com/HeroesLament/wavecore-rs"
+readme      = "README.md"
+categories  = ["multimedia::audio", "no-std", "science"]
+keywords    = ["dsp", "modem", "hf", "radio", "signal-processing"]
+
+[lib]
+name = "wavecore_rs"
+# rlib for use as a Rust library dependency.
+# Higher-level wrappers (Rustler NIFs, mobile builds) can re-expose
+# wavecore_rs symbols via their own cdylib/staticlib crate types.
+crate-type = ["rlib"]
+
+[features]
+default = ["std"]
+std     = []
+alloc   = []
+# Optional fast paths — wire kernels later.
+simd    = []
+serde   = ["dep:serde"]
+
+[dependencies]
+# rustfft for FFT primitives. Re-evaluate vs realfft / hand-rolled later.
+rustfft = "6.1"
+
+[dependencies.serde]
+version  = "1"
+optional = true
+features = ["derive"]
+
+[dev-dependencies]
+approx = "0.5"      # float comparison in tests
+
+[profile.release]
+opt-level = 3
+lto       = true
