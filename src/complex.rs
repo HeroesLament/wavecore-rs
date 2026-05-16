@@ -4,6 +4,8 @@
 //! milwave-rs's unified.rs and equalizers.rs should import this rather than
 //! redefining it locally.
 
+#[allow(unused_imports)]
+use num_traits::Float;
 #[derive(Debug, Clone, Copy, Default)]
 pub struct Complex {
     pub re: f64,
@@ -37,7 +39,7 @@ impl Complex {
     }
 }
 
-impl std::ops::Add for Complex {
+impl core::ops::Add for Complex {
     type Output = Self;
     #[inline]
     fn add(self, rhs: Self) -> Self {
@@ -45,7 +47,7 @@ impl std::ops::Add for Complex {
     }
 }
 
-impl std::ops::Sub for Complex {
+impl core::ops::Sub for Complex {
     type Output = Self;
     #[inline]
     fn sub(self, rhs: Self) -> Self {
@@ -53,7 +55,7 @@ impl std::ops::Sub for Complex {
     }
 }
 
-impl std::ops::Mul for Complex {
+impl core::ops::Mul for Complex {
     type Output = Self;
     #[inline]
     fn mul(self, rhs: Self) -> Self {
@@ -64,7 +66,7 @@ impl std::ops::Mul for Complex {
     }
 }
 
-impl std::ops::Mul<f64> for Complex {
+impl core::ops::Mul<f64> for Complex {
     type Output = Self;
     #[inline]
     fn mul(self, rhs: f64) -> Self {
@@ -72,7 +74,7 @@ impl std::ops::Mul<f64> for Complex {
     }
 }
 
-impl std::iter::Sum for Complex {
+impl core::iter::Sum for Complex {
     fn sum<I: Iterator<Item = Self>>(iter: I) -> Self {
         iter.fold(Complex::zero(), |acc, x| acc + x)
     }

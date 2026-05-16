@@ -1,6 +1,8 @@
 //! Small DSP math helpers
 
-use std::f64::consts::PI;
+use core::f64::consts::PI;
+#[allow(unused_imports)]
+use num_traits::Float;
 
 /// Convert dB to linear scale
 #[inline]

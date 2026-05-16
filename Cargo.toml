@@ -19,20 +19,36 @@ crate-type = ["rlib"]
 
 [features]
 default = ["std"]
-std     = []
-alloc   = []
-# Optional fast paths — wire kernels later.
-simd    = []
-serde   = ["dep:serde"]
+
+# Standard library available. num-traits dispatches to inherent f64 methods.
+std = ["num-traits/std"]
+
+# Heap allocator available (via host environment). Implicit under std.
+alloc = []
+
+# Software math via libm. Required for no_std builds with float math.
+# Recommended no_std invocation:
+#   cargo build --no-default-features --features alloc,libm
+libm = ["dep:libm", "num-traits/libm"]
+
+# Optional serde derives.
+serde = ["dep:serde"]
 
 [dependencies]
-# rustfft for FFT primitives. Re-evaluate vs realfft / hand-rolled later.
-rustfft = "6.1"
+# Trait-based math (Float trait) that works in both std and no_std contexts.
+# In std mode, dispatches to inherent f64 methods.
+# In no_std mode with the `libm` feature on, dispatches to libm's pure-Rust impls.
+num-traits = { version = "0.2", default-features = false }
+
+# libm provides software math impls. Pulled in transitively when the `libm`
+# feature is enabled (via num-traits/libm), but listed here so it's discoverable.
+libm = { version = "0.2", optional = true }
 
 [dependencies.serde]
-version  = "1"
-optional = true
-features = ["derive"]
+version          = "1"
+optional         = true
+features         = ["derive"]
+default-features = false
 
 [dev-dependencies]
 approx = "0.5"      # float comparison in tests

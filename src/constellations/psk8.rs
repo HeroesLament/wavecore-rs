@@ -11,7 +11,9 @@
 //! Symbol 7 → 315°
 
 use crate::traits::Constellation;
-use std::f64::consts::PI;
+use core::f64::consts::PI;
+#[allow(unused_imports)]
+use num_traits::Float;
 
 /// 8-Phase Shift Keying constellation
 #[derive(Debug, Clone, Copy, Default)]

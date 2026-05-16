@@ -4,7 +4,9 @@
 //! Phase-continuous, frequency-adjustable.
 
 use crate::traits::Carrier;
-use std::f64::consts::PI;
+use core::f64::consts::PI;
+#[allow(unused_imports)]
+use num_traits::Float;
 
 /// Numerically Controlled Oscillator
 #[derive(Debug, Clone)]

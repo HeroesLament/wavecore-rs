@@ -7,6 +7,8 @@
 ///
 /// Implementations define the geometry of the constellation diagram.
 /// Used by both modulator (symbol → I/Q) and demodulator (I/Q → symbol).
+#[allow(unused_imports)]
+use num_traits::Float;
 pub trait Constellation: Send + Sync {
     /// Number of points in the constellation (2 for BPSK, 4 for QPSK, etc.)
     fn order(&self) -> usize;

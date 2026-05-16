@@ -4,7 +4,15 @@
 //! (TX then RX), produces zero ISI at symbol centers.
 
 use crate::traits::PulseShape;
-use std::f64::consts::PI;
+use core::f64::consts::PI;
+#[allow(unused_imports)]
+use num_traits::Float;
+
+#[cfg(feature = "std")]
+use std::vec::Vec;
+
+#[cfg(all(not(feature = "std"), feature = "alloc"))]
+use alloc::vec::Vec;
 
 /// Root Raised Cosine filter
 #[derive(Debug, Clone)]

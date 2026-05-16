@@ -7,7 +7,7 @@
 //! Symbol 3 → 225° (I=-1, Q=-1) / √2
 
 use crate::traits::Constellation;
-use std::f64::consts::FRAC_1_SQRT_2;
+use core::f64::consts::FRAC_1_SQRT_2;
 
 /// Quadrature Phase Shift Keying constellation (Gray coded)
 #[derive(Debug, Clone, Copy, Default)]
